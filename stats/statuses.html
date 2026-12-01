@@ -139,8 +139,8 @@
 
                     <!-- |Start Site Status Block| -->
                     <div class="charts--thread-status charts--breakdown">
-                        <h2>site name from sheet</h2>
-                        <canvas id="siteidfromsheet"></canvas>
+                        <h2>almost famous</h2>
+                        <canvas id="af"></canvas>
                     </div>
                     <script>
                         fetch(`https://opensheet.elk.sh/${sheetID}/Threads`)
@@ -150,12 +150,45 @@
                             .then((response) => response.json())
                             .then((siteData) => {
                                 //set overall variables
-                                let siteName = 'site name from sheet';
+                                let siteName = 'ibmh';
                                 let siteObject = siteName !== 'all' ? siteData.filter(item => item.Site === siteName) : siteData;
                                 let threadStats = createThreadStats(threadData, siteObject, siteName, siteData);
 
                                 /*Thread Status*/
-                                new Chart(document.getElementById('siteidfromsheet'), {
+                                new Chart(document.getElementById('af'), {
+                                    ...chartOptions,
+                                    data: {
+                                        labels: threadStats[0].status.tags.map(item => item.toUpperCase()),
+                                        datasets: [{
+                                            data: threadStats[0].status.totals,
+                                            ...datasetOptions
+                                        }]
+                                    },
+                                });
+                            });
+                        });
+                    </script>
+                    <!-- |End Site Status Block| -->
+
+                                        <!-- |Start Site Status Block| -->
+                    <div class="charts--thread-status charts--breakdown">
+                        <h2>my honor</h2>
+                        <canvas id="ibmh"></canvas>
+                    </div>
+                    <script>
+                        fetch(`https://opensheet.elk.sh/${sheetID}/Threads`)
+                        .then((response) => response.json())
+                        .then((threadData) => {
+                            fetch(`https://opensheet.elk.sh/${sheetID}/Sites`)
+                            .then((response) => response.json())
+                            .then((siteData) => {
+                                //set overall variables
+                                let siteName = 'ibmh';
+                                let siteObject = siteName !== 'all' ? siteData.filter(item => item.Site === siteName) : siteData;
+                                let threadStats = createThreadStats(threadData, siteObject, siteName, siteData);
+
+                                /*Thread Status*/
+                                new Chart(document.getElementById('ibmh'), {
                                     ...chartOptions,
                                     data: {
                                         labels: threadStats[0].status.tags.map(item => item.toUpperCase()),
